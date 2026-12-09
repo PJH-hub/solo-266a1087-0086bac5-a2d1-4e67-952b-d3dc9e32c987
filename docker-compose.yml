@@ -1,0 +1,16 @@
+services:
+  furnace-log:
+    build: .
+    image: furnace-log:latest
+    container_name: furnace-log
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /data
+      PORT: "8000"
+    volumes:
+      - furnace-data:/data
+    restart: unless-stopped
+
+volumes:
+  furnace-data:
